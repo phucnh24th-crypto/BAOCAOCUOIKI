@@ -1,0 +1,22 @@
+# robots.txt cho PHÚC BEAUTY
+User-agent: *
+Allow: /
+Allow: /index.html
+Allow: /product-detail.html
+Allow: /compare.html
+
+# Cấm các trang không cần index
+Disallow: /admin.html
+Disallow: /cart.html
+Disallow: /login.html
+Disallow: /my-orders.html
+Disallow: /order-tracking.html
+Disallow: /css/
+Disallow: /js/
+Disallow: /images/
+
+# Sitemap
+Sitemap: https://phucbeauty.com/sitemap.xml
+
+# Thời gian crawl lại
+Crawl-delay: 5

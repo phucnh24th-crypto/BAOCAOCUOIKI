@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết sản phẩm - PHÚC BEAUTY</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Đảm bảo product detail hiển thị đúng */
+        .product-detail-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            padding: 60px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .product-detail-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 30px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-left">
+                <i class="fas fa-truck"></i>
+                <span>🌍 Miễn phí vận chuyển toàn cầu | Đơn hàng từ 2.500.000đ</span>
+            </div>
+            <div class="top-bar-right">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                <div class="language-selector">
+                    <i class="fas fa-globe"></i>
+                    <select>
+                        <option>Tiếng Việt</option>
+                        <option>English</option>
+                        <option>Français</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="images/logo.png" alt="Phúc Beauty" onerror="this.src='https://via.placeholder.com/70x70/ff6b9d/white?text=PB'">
+                <div class="logo-text">
+                    <h1>PHÚC BEAUTY</h1>
+                    <span> Chăm sóc da chuyên sâu cho mọi làn da </span>
+                </div>
+            </div>
+            <div class="search-bar">
+                <div class="search-wrapper">
+                    <input type="text" id="search-input" placeholder="🔍 Tìm kiếm sản phẩm...">
+                    <button onclick="showSearchResults()"><i class="fas fa-search"></i></button>
+                    <div id="search-results" class="search-results"></div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="hotline">
+                    <i class="fas fa-phone-alt"></i>
+                    <div class="hotline-info">
+                        <span>Hỗ trợ 24/7</span>
+                        <a href="tel:0812612501">0812 612 501</a>
+                    </div>
+                </div>
+                <div class="user-account" id="userAccount">
+                    <i class="fas fa-user"></i>
+                    <div class="user-menu" id="userMenu">
+                        <div id="userInfo" style="padding: 10px 20px; border-bottom: 1px solid #f0f0f0;">
+                            <span style="font-weight: 600;" id="userNameDisplay"></span>
+                        </div>
+                        <a href="my-orders.html"><i class="fas fa-truck"></i> Đơn hàng của tôi</a>
+                        <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
+                        <a href="login.html" id="loginBtn"><i class="fas fa-sign-in-alt"></i> Đăng nhập</a>
+                        <a href="admin.html"><i class="fas fa-cog"></i> Quản trị</a>
+                    </div>
+                </div>
+                <div class="cart-icon">
+                    <a href="cart.html">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Trang chủ</a></li>
+                <li class="dropdown">
+                    <a href="#"><i class="fas fa-box"></i> Sản phẩm <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu" id="productSubmenu">
+    <li><a href="#" onclick="filterByCategory('cream'); return false;">Kem dưỡng sáng da</a></li>
+    <li><a href="#" onclick="filterByCategory('serum'); return false;">Serum trị thâm</a></li>
+    <li><a href="#" onclick="filterByCategory('moisturizer'); return false;">Dưỡng ẩm chuyên sâu</a></li>
+    <li><a href="#" onclick="filterByCategory('mask'); return false;">Mặt nạ phục hồi</a></li>
+    <li><a href="#" onclick="filterByCategory('set'); return false;">Bộ sản phẩm</a></li>
+    <li><a href="#" onclick="filterByCategory('bestseller'); return false;">Bán chạy nhất</a></li>
+</ul>
+                </li>
+                <li><a href="index.html#about"><i class="fas fa-info-circle"></i> Về chúng tôi</a></li>
+                <li><a href="#"><i class="fas fa-newspaper"></i> Blog làm đẹp</a></li>
+                <li><a href="#"><i class="fas fa-star"></i> Đánh giá</a></li>
+                <li><a href="#"><i class="fas fa-envelope"></i> Liên hệ</a></li>
+            </ul>
+            <div class="nav-promo">
+                <span><i class="fas fa-gift"></i> Đơn hàng đầu tiên: Giảm 20% | Mã: PHUC20</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="index.html">Trang chủ</a>
+            <i class="fas fa-chevron-right"></i>
+            <a href="index.html#products">Sản phẩm</a>
+            <i class="fas fa-chevron-right"></i>
+            <span>Chi tiết sản phẩm</span>
+        </div>
+    </div>
+
+    <!-- Product Detail Content -->
+    <main>
+        <div class="container">
+            <div id="product-detail" class="product-detail-container">
+                <!-- Nội dung sẽ được load từ JavaScript -->
+                <div style="text-align: center; padding: 50px; grid-column: span 2;">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 40px; color: #ff6b9d;"></i>
+                    <p>Đang tải thông tin sản phẩm...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <img src="images/logo.png" onerror="this.src='https://via.placeholder.com/50x50/ff6b9d/white?text=PB'">
+                        <h3>PHÚC BEAUTY</h3>
+                    </div>
+                    <p> Mỹ phẩm cao cấp chuyên biệt cho làn da ngăm. Tự nhiên, an toàn, hiệu quả.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>📞 Thông tin liên hệ</h3>
+                    <p><i class="fas fa-phone-alt"></i> <a href="tel:0812612501">0812 612 501</a></p>
+                    <p><i class="fab fa-whatsapp"></i> WhatsApp: +84 812 612 501</p>
+                    <p><i class="fas fa-envelope"></i> hello@phucbeauty.com</p>
+                    <p><i class="fas fa-clock"></i> Hỗ trợ 24/7</p>
+                </div>
+                <div class="footer-col">
+                    <h3>🌍 Liên kết nhanh</h3>
+                    <ul>
+                        <li><a href="#">Về chúng tôi</a></li>
+                        <li><a href="#">Chính sách vận chuyển</a></li>
+                        <li><a href="#">Đổi trả & Hoàn tiền</a></li>
+                        <li><a href="#">Theo dõi đơn hàng</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3> Phương thức thanh toán</h3>
+                    <div class="payment-icons">
+                        <i class="fab fa-cc-visa"></i>
+                        <i class="fab fa-cc-mastercard"></i>
+                        <i class="fab fa-cc-paypal"></i>
+                    </div>
+                    <p style="margin-top: 15px;"> Thanh toán khi nhận hàng<br> Thanh toán an toàn<br> Giao hàng toàn cầu</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 PHÚC BEAUTY. Hotline: 0812 612 501</p>
+                <p>🌍 Giao hàng đến Nigeria, Ghana, Kenya, Nam Phi, Mỹ, Anh, Pháp, Việt Nam & toàn thế giới 🌍</p>
+            </div>
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="back-to-top"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        function updateUserUI() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const userNameDisplay = document.getElementById('userNameDisplay');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const loginBtn = document.getElementById('loginBtn');
+            
+            if (currentUser) {
+                if (userNameDisplay) userNameDisplay.innerHTML = `<i class="fas fa-user-circle"></i> ${currentUser.name}`;
+                if (logoutBtn) logoutBtn.style.display = 'block';
+                if (loginBtn) loginBtn.style.display = 'none';
+            } else {
+                if (userNameDisplay) userNameDisplay.innerHTML = 'Chưa đăng nhập';
+                if (logoutBtn) logoutBtn.style.display = 'none';
+                if (loginBtn) loginBtn.style.display = 'block';
+            }
+        }
+        
+        document.getElementById('logoutBtn')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.removeItem('currentUser');
+            updateUserUI();
+            alert('Đã đăng xuất thành công!');
+            window.location.reload();
+        });
+        
+        updateUserUI();
+    </script>
+</body>
+</html>

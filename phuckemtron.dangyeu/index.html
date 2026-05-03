@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>PHÚC BEAUTY - Mỹ phẩm cao cấp cho làn da ngăm</title>
+    <meta name="description" content="Phúc Beauty - Chuyên gia chăm sóc da cho làn da ngăm đen. Sản phẩm dành riêng cho da Châu Phi, da màu, giúp da sáng mịn, đều màu tự nhiên.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ==================== TOP BAR ==================== -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-left">
+                <i class="fas fa-truck"></i>
+                <span>🌍 Miễn phí vận chuyển toàn cầu | Đơn hàng từ 2.500.000đ</span>
+            </div>
+            <div class="top-bar-right">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                <div class="language-selector">
+                    <i class="fas fa-globe"></i>
+                    <select>
+                        <option>Tiếng Việt</option>
+                        <option>English</option>
+                        <option>Français</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== HEADER ==================== -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="images/logo.png" alt="Phúc Beauty" onerror="this.src='https://via.placeholder.com/70x70/ff6b9d/white?text=PB'">
+                <div class="logo-text">
+                    <h1>PHÚC BEAUTY</h1>
+                    <span> Chăm sóc da chuyên sâu cho mọi làn da </span>
+                </div>
+            </div>
+            
+            <div class="search-bar">
+                <div class="search-wrapper">
+                    <input type="text" id="searchInput" placeholder="🔍 Tìm kiếm sản phẩm...">
+                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                    <div id="searchResults" class="search-results"></div>
+                </div>
+            </div>
+            
+            <div class="header-actions">
+                <div class="hotline">
+                    <i class="fas fa-phone-alt"></i>
+                    <div class="hotline-info">
+                        <span>Hỗ trợ 24/7</span>
+                        <a href="tel:0812612501">0812 612 501</a>
+                    </div>
+                    <div class="user-account">
+    <i class="fas fa-user"></i>
+    <div class="user-menu">
+        <div id="userNameDisplay">Chưa đăng nhập</div>
+        <a href="my-orders.html" id="myOrdersLink">Đơn hàng của tôi</a>
+        <a href="login.html" id="loginBtn">Đăng nhập</a>
+        <a href="#" id="logoutBtn" onclick="logoutUser()" style="display:none;">Đăng xuất</a>
+        <a href="admin.html">Quản trị</a>
+    </div>
+</div>
+                </div>
+                <div class="cart-icon">
+                    <a href="cart.html">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-menu">
+                <li class="active"><a href="index.html">Trang chủ</a></li>
+               
+                <li><a href="about.html">Về chúng tôi</a></li>
+                <li><a href="blog.html">Blog làm đẹp</a></li>
+                <li><a href="javascript:void(0)" onclick="document.getElementById('danhgia').scrollIntoView({behavior: 'smooth'});">Đánh giá</a></li>
+                <li><a href="contact.html">Liên hệ</a></li>
+            </ul>
+            <div class="nav-promo">
+                <span><i class="fas fa-gift"></i> Đơn hàng đầu tiên: Giảm 20% | Mã: PHUC20</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO BANNER ==================== -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h2> Chuyên biệt cho làn da ngăm </h2>
+            <h1>Làn da rạng rỡ<br>Cho mọi tông màu</h1>
+            <p>Công thức đặc biệt dành cho da Châu Phi, da màu và làn da ngăm đen</p>
+            <a href="#products" class="btn-primary">Mua ngay <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <!-- ==================== FEATURES ==================== -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-globe-africa"></i></div>
+                    <h3>🌍 Giao hàng toàn cầu</h3>
+                    <p>Miễn phí vận chuyển đơn từ 2.500.000đ</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-sun"></i></div>
+                    <h3> Chuyên biệt da ngăm</h3>
+                    <p>Không tẩy trắng - Sáng da tự nhiên</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+                    <h3> Thành phần tự nhiên</h3>
+                    <p>100% hữu cơ, an toàn cho da</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                    <h3> Hỗ trợ 24/7</h3>
+                    <p>Gọi: 0812 612 501</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TRUST BADGES ==================== -->
+    <section class="trust-badges">
+        <div class="container">
+            <div class="trust-grid">
+                <div class="trust-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <div><h4>Hàng chính hãng 100%</h4><p>Cam kết sản phẩm chính hãng</p></div>
+                </div>
+                <div class="trust-item">
+                    <i class="fas fa-truck"></i>
+                    <div><h4>Giao hàng toàn cầu</h4><p>Miễn phí đơn từ 2.500.000đ</p></div>
+                </div>
+                <div class="trust-item">
+                    <i class="fas fa-undo-alt"></i>
+                    <div><h4>Đổi trả 30 ngày</h4><p>Hài lòng hoặc hoàn tiền</p></div>
+                </div>
+                <div class="trust-item">
+                    <i class="fas fa-headset"></i>
+                    <div><h4>Hỗ trợ 24/7</h4><p>Tư vấn miễn phí</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Đội ngũ nhân viên -->
+<section class="team-section">
+    <div class="container">
+        <div class="section-header">
+            <h2> Đội ngũ chuyên gia </h2>
+            <p>Những người đồng hành cùng làn da của bạn</p>
+        </div>
+        <div id="staffListHome" class="team-grid"></div>
+    </div>
+</section>
+
+    <!-- ==================== PRODUCTS SECTION ==================== -->
+    <section id="products" class="products">
+        <div class="container">
+            <div class="section-header">
+                <h2> Sản phẩm nổi bật </h2>
+                <p>Công thức đặc biệt dành riêng cho làn da ngăm</p>
+                <div class="section-line"></div>
+            </div>
+            
+            <!-- Layout 2 cột: Filter + Products -->
+            <div class="products-layout">
+                
+                <!-- FILTER SIDEBAR - HIỆN ĐẠI, SANG TRỌNG -->
+                <aside class="filter-sidebar">
+                    <div class="filter-group">
+                        <h3><i class="fas fa-list-ul"></i> Danh mục</h3>
+                        <div class="filter-categories">
+                            <label class="filter-radio active">
+                                <input type="radio" name="category" value="all" checked> <span>Tất cả</span>
+                            </label>
+                            <label class="filter-radio">
+                                <input type="radio" name="category" value="cream"> <span>Kem dưỡng sáng da</span>
+                            </label>
+                            <label class="filter-radio">
+                                <input type="radio" name="category" value="makeup"> <span>Trang điểm</span>
+                            </label>
+                            <label class="filter-radio">
+                                <input type="radio" name="category" value="serum"> <span>Serum trị thâm</span>
+                            </label>
+                            <label class="filter-radio">
+                                <input type="radio" name="category" value="mask"> <span>Mặt nạ phục hồi</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h3><i class="fas fa-tag"></i> Khoảng giá</h3>
+                        <div class="price-range">
+                            <div class="price-slider">
+                                <input type="range" id="priceMinSlider" min="0" max="3000000" step="50000" value="0">
+                                <input type="range" id="priceMaxSlider" min="0" max="3000000" step="50000" value="3000000">
+                            </div>
+                            <div class="price-values">
+                                <div class="price-value">
+                                    <span>Từ:</span>
+                                    <strong id="minPriceDisplay">0₫</strong>
+                                </div>
+                                <div class="price-value">
+                                    <span>Đến:</span>
+                                    <strong id="maxPriceDisplay">3.000.000₫</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h3><i class="fas fa-star"></i> Đánh giá</h3>
+                        <div class="filter-ratings">
+                            <label class="rating-option">
+                                <input type="checkbox" value="5"> <span class="stars">★★★★★</span> (5 sao)
+                            </label>
+                            <label class="rating-option">
+                                <input type="checkbox" value="4"> <span class="stars">★★★★☆</span> (4 sao trở lên)
+                            </label>
+                            <label class="rating-option">
+                                <input type="checkbox" value="3"> <span class="stars">★★★☆☆</span> (3 sao trở lên)
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-actions">
+                        <button id="applyFilterBtn" class="btn-filter btn-apply">Áp dụng bộ lọc</button>
+                        <button id="resetFilterBtn" class="btn-filter btn-reset">Đặt lại</button>
+                    </div>
+                </aside>
+                
+                <!-- PRODUCT GRID -->
+                <div class="products-grid">
+                    <div id="product-list" class="product-grid"></div>
+                    <div id="filterResultCount" class="filter-result-count"></div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== STATS ==================== -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card"><i class="fas fa-smile"></i><div class="number">50,000+</div><div class="label">Khách hàng hài lòng</div></div>
+                <div class="stat-card"><i class="fas fa-globe"></i><div class="number">45+</div><div class="label">Quốc gia</div></div>
+                <div class="stat-card"><i class="fas fa-star"></i><div class="number">4.9/5</div><div class="label">Đánh giá trung bình</div></div>
+                <div class="stat-card"><i class="fas fa-truck"></i><div class="number">24h</div><div class="label">Xử lý đơn hàng</div></div>
+            </div>
+        </div>
+    </section>
+<!-- ==================== ĐÁNH GIÁ KHÁCH HÀNG ==================== -->
+<section id="danhgia" class="testimonials">
+    <div class="container">
+        <div class="section-header">
+            <h2> Khách hàng nói gì về chúng tôi </h2>
+            <p>Họ đã trải nghiệm và thay đổi</p>
+        </div>
+        <div class="testimonial-slider">
+            <div class="testimonial-item">
+                <i class="fas fa-quote-left"></i>
+                <p>"Da tôi sáng đều hơn hẳn chỉ sau 2 tuần. Sản phẩm thực sự hiệu quả!"</p>
+                <h4>Chị Lan Anh</h4>
+                <p>🇻🇳 Hà Nội</p>
+                <div class="rating">★★★★★</div>
+            </div>
+            <div class="testimonial-item">
+                <i class="fas fa-quote-left"></i>
+                <p>"Phúc Beauty là thương hiệu duy nhất giúp da ngăm của tôi mịn màng và khỏe mạnh."</p>
+                <h4>Chị Minh Thư</h4>
+                <p>🇻🇳 TP.HCM</p>
+                <div class="rating">★★★★★</div>
+            </div>
+            <div class="testimonial-item">
+                <i class="fas fa-quote-left"></i>
+                <p>"Tôi rất hài lòng với chất lượng sản phẩm và dịch vụ chăm sóc khách hàng."</p>
+                <h4>Chị Thanh Tâm</h4>
+                <p>🇻🇳 Đà Nẵng</p>
+                <div class="rating">★★★★★</div>
+            </div>
+        </div>
+    </div>
+</section>
+    <!-- ==================== FOOTER ==================== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo"><img src="images/logo.png" onerror="this.src='https://via.placeholder.com/50x50/ff6b9d/white?text=PB'"><h3>PHÚC BEAUTY</h3></div>
+                    <p> Mỹ phẩm cao cấp chuyên biệt cho làn da ngăm. Tự nhiên, an toàn, hiệu quả.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>📞 Thông tin liên hệ</h3>
+                    <p><i class="fas fa-phone-alt"></i> <a href="tel:0812612501">0812 612 501</a></p>
+                    <p><i class="fab fa-whatsapp"></i> WhatsApp: +84 812 612 501</p>
+                    <p><i class="fas fa-envelope"></i> hello@phucbeauty.com</p>
+                    <p><i class="fas fa-clock"></i> Hỗ trợ 24/7</p>
+                </div>
+                <div class="footer-col">
+                    <h3> Liên kết nhanh</h3>
+                    <ul>
+                        <li><a href="#">Về chúng tôi</a></li>
+                        <li><a href="#">Chính sách vận chuyển</a></li>
+                        <li><a href="#">Đổi trả & Hoàn tiền</a></li>
+                        <li><a href="#">Câu hỏi thường gặp</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3> Phương thức thanh toán</h3>
+                    <div class="payment-icons">
+                        <i class="fab fa-cc-visa"></i>
+                        <i class="fab fa-cc-mastercard"></i>
+                        <i class="fab fa-cc-paypal"></i>
+                        <i class="fab fa-cc-momo"></i>
+                    </div>
+                    <p style="margin-top: 15px;"> Thanh toán khi nhận hàng<br> Thanh toán an toàn<br> Giao hàng toàn cầu</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 PHÚC BEAUTY. Hotline: 0812 612 501</p>
+                <p>🌍 Giao hàng đến Nigeria, Ghana, Kenya, Nam Phi, Mỹ, Anh, Pháp, Việt Nam & toàn thế giới 🌍</p>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

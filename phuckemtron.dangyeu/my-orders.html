@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đơn hàng của tôi - PHÚC BEAUTY</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .orders-page { padding: 60px 0; min-height: 60vh; background: #fafafa; }
+        .orders-header { text-align: center; margin-bottom: 40px; }
+        .orders-header h1 { font-size: 36px; color: #ff6b9d; margin-bottom: 10px; }
+        .order-card { background: white; border-radius: 20px; margin-bottom: 25px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); overflow: hidden; transition: all 0.3s; }
+        .order-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .order-header { background: #fff5f8; padding: 18px 25px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; border-bottom: 1px solid #ffe6f0; }
+        .order-id { font-weight: 700; color: #ff6b9d; font-size: 16px; }
+        .order-date { color: #999; font-size: 13px; }
+        .order-status { display: inline-flex; align-items: center; gap: 8px; padding: 6px 15px; border-radius: 30px; font-size: 13px; font-weight: 600; }
+        .status-pending { background: #fff3e0; color: #ed6c02; }
+        .status-processing { background: #e3f2fd; color: #1976d2; }
+        .status-shipping { background: #e8eaf6; color: #3f51b5; }
+        .status-delivered { background: #e8f5e9; color: #2e7d32; }
+        .status-cancelled { background: #ffebee; color: #c62828; }
+        .order-body { padding: 20px 25px; }
+        .order-products { margin-bottom: 20px; }
+        .order-product-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed #f0f0f0; }
+        .order-footer { background: #fafafa; padding: 15px 25px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .order-total { font-size: 18px; font-weight: 700; color: #ff6b9d; }
+        .order-actions { display: flex; gap: 12px; }
+        .btn-track { background: #ff6b9d; color: white; border: none; padding: 8px 20px; border-radius: 30px; cursor: pointer; font-size: 13px; transition: all 0.3s; }
+        .btn-track:hover { background: #ff4d7a; transform: translateY(-2px); }
+        .btn-cancel { background: #fee2e2; color: #dc2626; border: none; padding: 8px 20px; border-radius: 30px; cursor: pointer; font-size: 13px; transition: all 0.3s; }
+        .btn-cancel:hover { background: #dc2626; color: white; }
+        .empty-orders { text-align: center; padding: 60px; background: white; border-radius: 20px; }
+        .empty-orders i { font-size: 80px; color: #ff6b9d; opacity: 0.5; margin-bottom: 20px; }
+        .status-timeline { display: flex; justify-content: space-between; margin-top: 20px; padding-top: 20px; border-top: 1px solid #f0f0f0; }
+        .timeline-step { text-align: center; flex: 1; position: relative; }
+        .timeline-step .step-icon { width: 40px; height: 40px; background: #f0f0f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; color: #999; }
+        .timeline-step.active .step-icon { background: #ff6b9d; color: white; }
+        .timeline-step.completed .step-icon { background: #28a745; color: white; }
+        .timeline-step .step-label { font-size: 11px; color: #999; }
+        .timeline-step.active .step-label { color: #ff6b9d; font-weight: 500; }
+        .timeline-step.completed .step-label { color: #28a745; }
+        @media (max-width: 768px) { .order-header { flex-direction: column; text-align: center; } .order-footer { flex-direction: column; text-align: center; } .status-timeline { flex-wrap: wrap; gap: 15px; } .timeline-step { min-width: 80px; } }
+    </style>
+</head>
+<body>
+    <div class="top-bar"><div class="container"><div class="top-bar-left"><i class="fas fa-truck"></i><span>🌍 Miễn phí vận chuyển toàn cầu | Đơn hàng từ 2.500.000đ</span></div></div></div>
+    <header><div class="container"><div class="logo"><img src="images/logo.png" onerror="this.src='https://via.placeholder.com/60x60/ff6b9d/white?text=PB'"><div class="logo-text"><h1>PHÚC BEAUTY</h1><span>✨ Chăm sóc da chuyên sâu ✨</span></div></div><div class="header-actions"><div class="hotline"><i class="fas fa-phone-alt"></i><div class="hotline-info"><span>Hỗ trợ 24/7</span><a href="tel:0812612501">0812 612 501</a></div></div><div class="cart-icon"><a href="cart.html"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></a></div></div></div></header>
+    <nav class="main-nav"><div class="container"><ul class="nav-menu"><li><a href="index.html"><i class="fas fa-home"></i> Trang chủ</a></li><li><a href="index.html#products"><i class="fas fa-box"></i> Sản phẩm</a></li><li><a href="my-orders.html" class="active"><i class="fas fa-truck"></i> Đơn hàng</a></li></ul><div class="nav-promo"><span><i class="fas fa-gift"></i> Đơn hàng đầu tiên: Giảm 20% | Mã: PHUC20</span></div></div></nav>
+    <main class="orders-page"><div class="container"><div class="orders-header"><h1>📦 Đơn hàng của tôi</h1><p>Theo dõi trạng thái đơn hàng của bạn</p></div><div id="orders-list"></div></div></main>
+    <footer><div class="container"><div class="footer-bottom"><p>© 2024 PHÚC BEAUTY. Hotline: 0812 612 501</p></div></div></footer>
+    <script>
+        let currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        function getOrders() { let allOrders = JSON.parse(localStorage.getItem('adminOrders')) || []; if (currentUser) { return allOrders.filter(order => order.customerEmail === currentUser.email || order.customerPhone === currentUser.phone); } return []; }
+        function getStatusClass(status) { const map = { 'Chờ xử lý': 'status-pending', 'Đang xử lý': 'status-processing', 'Đang giao': 'status-shipping', 'Đã giao': 'status-delivered', 'Đã hủy': 'status-cancelled' }; return map[status] || 'status-pending'; }
+        function getStatusText(status) { const map = { 'Chờ xử lý': '⏳ Chờ xử lý', 'Đang xử lý': '🔄 Đang xử lý', 'Đang giao': '🚚 Đang giao hàng', 'Đã giao': '✅ Đã giao thành công', 'Đã hủy': '❌ Đã hủy' }; return map[status] || status; }
+        function getTimelineSteps(status) { const steps = [{ name: 'Đặt hàng' }, { name: 'Xác nhận' }, { name: 'Vận chuyển' }, { name: 'Hoàn tất' }]; const statusMap = { 'Chờ xử lý': 0, 'Đang xử lý': 1, 'Đang giao': 2, 'Đã giao': 3, 'Đã hủy': -1 }; const currentStep = statusMap[status] !== undefined ? statusMap[status] : 0; return { steps, currentStep }; }
+        function cancelOrder(orderId) { if (confirm('Bạn có chắc muốn hủy đơn hàng này?')) { let orders = JSON.parse(localStorage.getItem('adminOrders')) || []; const index = orders.findIndex(o => o.id === orderId); if (index !== -1 && orders[index].status === 'Chờ xử lý') { orders[index].status = 'Đã hủy'; orders[index].cancelReason = 'Khách hàng yêu cầu hủy'; orders[index].cancelDate = new Date().toLocaleString('vi-VN'); localStorage.setItem('adminOrders', JSON.stringify(orders)); alert('Đơn hàng đã được hủy thành công!'); renderOrders(); } else { alert('Không thể hủy đơn hàng này. Chỉ có thể hủy đơn hàng ở trạng thái "Chờ xử lý".'); } } }
+        function trackOrder(orderId) { window.location.href = `order-tracking.html?id=${orderId}`; }
+        function renderOrders() {
+            const container = document.getElementById('orders-list');
+            const orders = getOrders();
+            if (!currentUser) { container.innerHTML = `<div class="empty-orders"><i class="fas fa-user-lock"></i><h3>Vui lòng đăng nhập</h3><p>Bạn cần đăng nhập để xem đơn hàng của mình</p><a href="login.html" class="btn-primary">Đăng nhập ngay</a></div>`; return; }
+            if (orders.length === 0) { container.innerHTML = `<div class="empty-orders"><i class="fas fa-box-open"></i><h3>Chưa có đơn hàng nào</h3><p>Bạn chưa có đơn hàng nào. Hãy mua sắm ngay!</p><a href="index.html#products" class="btn-primary">Mua sắm ngay</a></div>`; return; }
+            container.innerHTML = orders.sort((a,b) => b.timestamp - a.timestamp).map(order => { const statusClass = getStatusClass(order.status); const statusText = getStatusText(order.status); const { steps, currentStep } = getTimelineSteps(order.status); const isCancellable = order.status === 'Chờ xử lý'; return `<div class="order-card"><div class="order-header"><div><span class="order-id">${order.id}</span><span class="order-date">${order.date} ${order.time || ''}</span></div><div class="order-status ${statusClass}">${statusText}</div></div><div class="order-body"><div class="order-products">${order.productsDetail ? order.productsDetail.map(p => `<div class="order-product-item"><div><div class="order-product-name">${p.name}</div><div class="order-product-quantity">Số lượng: ${p.quantity}</div></div><div class="order-product-price">${(p.price * p.quantity).toLocaleString('vi-VN')}₫</div></div>`).join('') : `<div class="order-product-item"><div>${order.products}</div><div>${order.total.toLocaleString('vi-VN')}₫</div></div>`}</div><div class="status-timeline">${steps.map((step, idx) => `<div class="timeline-step ${idx <= currentStep ? (order.status !== 'Đã hủy' ? 'completed' : '') : ''} ${idx === currentStep && order.status !== 'Đã hủy' ? 'active' : ''}"><div class="step-icon"><i class="fas ${idx === 0 ? 'fa-shopping-cart' : idx === 1 ? 'fa-check-circle' : idx === 2 ? 'fa-truck' : 'fa-box'}"></i></div><div class="step-label">${step.name}</div></div>`).join('')}${order.status === 'Đã hủy' ? `<div class="timeline-step completed"><div class="step-icon"><i class="fas fa-ban"></i></div><div class="step-label">Đã hủy</div></div>` : ''}</div>${order.cancelReason ? `<div style="margin-top: 15px; padding: 10px; background: #fee2e2; border-radius: 12px; font-size: 12px; color: #dc2626;"><i class="fas fa-info-circle"></i> Lý do hủy: ${order.cancelReason}</div>` : ''}</div><div class="order-footer"><div class="order-total">Tổng cộng: ${order.total.toLocaleString('vi-VN')}₫</div><div class="order-actions"><button class="btn-track" onclick="trackOrder('${order.id}')"><i class="fas fa-map-marker-alt"></i> Theo dõi</button>${isCancellable ? `<button class="btn-cancel" onclick="cancelOrder('${order.id}')"><i class="fas fa-times"></i> Hủy đơn</button>` : ''}</div></div></div>`; }).join('');
+        }
+        function updateCartCount() { let cart = JSON.parse(localStorage.getItem('cart')) || []; let count = cart.reduce((s, i) => s + i.quantity, 0); document.querySelectorAll('.cart-count').forEach(el => el.textContent = count); }
+        document.addEventListener('DOMContentLoaded', () => { renderOrders(); updateCartCount(); });
+    </script>
+</body>
+</html>

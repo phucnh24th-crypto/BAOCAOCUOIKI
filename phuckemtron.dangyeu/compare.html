@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>So sánh sản phẩm - PHÚC BEAUTY</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .compare-page { padding: 60px 0; min-height: 60vh; }
+        .compare-header { text-align: center; margin-bottom: 40px; }
+        .compare-header h1 { font-size: 36px; color: #ff6b9d; }
+        .compare-table { width: 100%; border-collapse: collapse; background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
+        .compare-table th, .compare-table td { padding: 15px; text-align: center; border-bottom: 1px solid #f0f0f0; }
+        .compare-table th { background: #fff5f8; font-weight: 600; color: #333; width: 150px; }
+        .compare-product-img { width: 150px; height: 150px; object-fit: cover; border-radius: 15px; }
+        .compare-product-name { font-weight: 700; color: #333; margin: 10px 0; }
+        .compare-product-price { color: #ff6b9d; font-size: 20px; font-weight: bold; }
+        .btn-remove { background: none; border: none; color: #ff4757; cursor: pointer; font-size: 20px; margin-top: 10px; }
+        .empty-compare { text-align: center; padding: 60px; background: white; border-radius: 20px; }
+        @media (max-width: 768px) { .compare-table { display: block; overflow-x: auto; } }
+    </style>
+</head>
+<body>
+    <div class="top-bar"><div class="container"><div class="top-bar-left"><i class="fas fa-truck"></i><span>🌍 Miễn phí vận chuyển toàn cầu</span></div></div></div>
+    <header><div class="container"><div class="logo"><img src="images/logo.png" onerror="this.src='https://via.placeholder.com/60x60/ff6b9d/white?text=PB'"><div class="logo-text"><h1>PHÚC BEAUTY</h1><span>✨ Chăm sóc da chuyên sâu ✨</span></div></div><div class="header-actions"><div class="hotline"><i class="fas fa-phone-alt"></i><div class="hotline-info"><span>Hỗ trợ 24/7</span><a href="tel:0812612501">0812 612 501</a></div></div><div class="cart-icon"><a href="cart.html"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></a></div></div></div></header>
+    <nav class="main-nav"><div class="container"><ul class="nav-menu"><li><a href="index.html">Trang chủ</a></li><li><a href="index.html#products">Sản phẩm</a></li></ul></div></nav>
+    
+    <main class="compare-page"><div class="container"><div class="compare-header"><h1><i class="fas fa-chart-line"></i> So sánh sản phẩm</h1><p>So sánh tối đa 4 sản phẩm cùng lúc</p></div><div id="compare-content"></div></div></main>
+    
+    <footer><div class="container"><div class="footer-bottom"><p>© 2024 PHÚC BEAUTY. Hotline: 0812 612 501</p></div></div></footer>
+    
+    <script src="js/main.js"></script>
+    <script>
+        function renderCompare() {
+            const compareIds = JSON.parse(localStorage.getItem('compareList')) || [];
+            const compareProducts = compareIds.map(id => products.find(p => p.id === id)).filter(p => p);
+            const container = document.getElementById('compare-content');
+            
+            if (compareProducts.length === 0) {
+                container.innerHTML = `<div class="empty-compare"><i class="fas fa-chart-line" style="font-size:64px; color:#ff6b9d; opacity:0.5;"></i><h3>Chưa có sản phẩm để so sánh</h3><p>Thêm sản phẩm từ trang chủ để so sánh</p><a href="index.html#products" class="btn-primary">Mua sắm ngay</a></div>`;
+                return;
+            }
+            
+            const fields = [
+                { label: 'Hình ảnh', key: 'image', type: 'image' },
+                { label: 'Tên sản phẩm', key: 'name', type: 'text' },
+                { label: 'Giá bán', key: 'price', type: 'price' },
+                { label: 'Giá gốc', key: 'originalPrice', type: 'price' },
+                { label: 'Đánh giá', key: 'rating', type: 'rating' },
+                { label: 'Phù hợp với', key: 'targetSkin', type: 'text' },
+                { label: 'Mô tả', key: 'description', type: 'text' }
+            ];
+            
+            container.innerHTML = `
+                <table class="compare-table">
+                    <tbody>
+                        ${fields.map(field => `
+                            <tr>
+                                <th>${field.label}</th>
+                                ${compareProducts.map(p => `
+                                    <td>
+                                        ${field.type === 'image' ? `<img src="${p.image}" class="compare-product-img" onerror="this.src='https://via.placeholder.com/150x150/ff6b9d/white?text=NoImg'">` : 
+                                          field.type === 'price' ? `<span class="compare-product-price">${formatPrice(p[field.key])}</span>` :
+                                          field.type === 'rating' ? `<div class="rating">${renderStars(p.rating)} (${p.reviewCount})</div>` :
+                                          `<span>${p[field.key] || '---'}</span>`}
+                                    </td>
+                                `).join('')}
+                            </tr>
+                        `).join('')}
+                        <tr>
+                            <th>Thao tác</th>
+                            ${compareProducts.map(p => `
+                                <td>
+                                    <button class="btn-remove" onclick="removeFromComparePage(${p.id})"><i class="fas fa-trash"></i> Xóa</button>
+                                    <br>
+                                    <button class="btn-add-cart" style="margin-top:10px; padding:8px 15px;" onclick="addToCart(${p.id})">Thêm vào giỏ</button>
+                                </td>
+                            `).join('')}
+                        </tr>
+                    </tbody>
+                </table>
+            `;
+        }
+        
+        function removeFromComparePage(productId) {
+            let compareList = JSON.parse(localStorage.getItem('compareList')) || [];
+            compareList = compareList.filter(id => id !== productId);
+            localStorage.setItem('compareList', JSON.stringify(compareList));
+            renderCompare();
+            if (typeof updateCompareBar === 'function') updateCompareBar();
+            showToast('Đã xóa khỏi so sánh', 'info');
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCompare();
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>

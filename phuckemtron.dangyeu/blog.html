@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Blog làm đẹp – PHÚC BEAUTY</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .blog-list { display: grid; grid-template-columns: repeat(3,1fr); gap: 30px; margin-top: 40px; }
+        .blog-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: 0.3s; }
+        .blog-card:hover { transform: translateY(-5px); }
+        .blog-card img { width: 100%; height: 200px; object-fit: cover; }
+        .blog-card .info { padding: 20px; }
+        .blog-card .info h3 { margin-bottom: 10px; font-size: 20px; }
+        .blog-card .info p { color: #666; line-height: 1.5; }
+        .blog-card .info .date { color: #ff6b9d; font-size: 13px; margin-bottom: 10px; display: block; }
+        .btn-read { background: #ff6b9d; color: white; padding: 8px 20px; border-radius: 30px; text-decoration: none; display: inline-block; margin-top: 10px; font-size: 14px; }
+        @media (max-width: 768px) { .blog-list { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="top-bar">...</div>
+    <header>...</header>
+    <nav class="main-nav">...</nav>
+
+    <div class="container" style="padding: 40px 20px;">
+        <h1 style="color:#ff6b9d;"> Blog làm đẹp </h1>
+        <p>Những bí quyết chăm sóc da ngăm từ chuyên gia</p>
+
+        <div class="blog-list">
+            <div class="blog-card">
+                <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03" alt="blog1">
+                <div class="info">
+                    <span class="date"><i class="far fa-calendar"></i> 01/04/2025</span>
+                    <h3>10 bí quyết dưỡng da ngăm lên tone tự nhiên</h3>
+                    <p>Không cần tẩy trắng, da ngăm vẫn có thể sáng đều và khỏe mạnh nếu bạn biết cách chọn sản phẩm phù hợp...</p>
+                    <a href="bai-viet-1.html" class="btn-read">Đọc tiếp</a>
+                </div>
+            </div>
+            <div class="blog-card">
+                <img src="https://images.unsplash.com/photo-1570194065650-d99fb4b8ccb0" alt="blog2">
+                <div class="info">
+                    <span class="date"><i class="far fa-calendar"></i> 20/03/2025</span>
+                    <h3>Serum trị thâm cho da ngăm – nên chọn thành phần gì?</h3>
+                    <p>Vitamin C, Niacinamide, Alpha Arbutin… đâu mới là lựa chọn tối ưu cho làn da nhiều melanin? Tìm hiểu ngay...</p>
+                    <a href="bai-viet-2.html" class="btn-read">Đọc tiếp</a>
+                </div>
+            </div>
+            <div class="blog-card">
+                <img src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273" alt="blog3">
+                <div class="info">
+                    <span class="date"><i class="far fa-calendar"></i> 10/03/2025</span>
+                    <h3>Review kem dưỡng ẩm cho da ngăm sau 1 tháng dùng thử</h3>
+                    <p>Sản phẩm nào thực sự cấp ẩm tốt mà không gây bít tắc lỗ chân lông? Đây là trải nghiệm thực tế từ người dùng...</p>
+                    <a href="bai-viet-3.html" class="btn-read">Đọc tiếp</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>...</footer>
+    <script src="js/main.js"></script>
+</body>
+</html>

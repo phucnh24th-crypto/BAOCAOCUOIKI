@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên hệ - PHÚC BEAUTY</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: #fafafa; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .top-bar { background: #1a1a2e; color: white; padding: 8px 0; font-size: 13px; }
+        .top-bar .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .top-bar a { color: white; margin: 0 8px; }
+        .main-header { background: white; padding: 15px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .logo { display: flex; align-items: center; gap: 12px; }
+        .logo img { width: 55px; height: 55px; border-radius: 50%; background: #ff6b9d; padding: 5px; object-fit: cover; }
+        .logo-text h1 { font-size: 22px; color: #ff6b9d; }
+        .main-nav { background: #ff6b9d; padding: 12px 0; }
+        .nav-menu { display: flex; list-style: none; gap: 25px; justify-content: center; flex-wrap: wrap; }
+        .nav-menu a { color: white; text-decoration: none; font-weight: 500; }
+        footer { background: #1a1a2e; color: white; padding: 40px 0 20px; margin-top: 50px; text-align: center; }
+        .contact-hero { background: linear-gradient(135deg, #ff6b9d, #ff8cae); padding: 60px 0; text-align: center; color: white; }
+        .contact-hero h1 { font-size: 42px; margin-bottom: 10px; }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin: 60px 0; }
+        .contact-info, .contact-form { background: white; padding: 30px; border-radius: 24px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
+        .contact-info h2, .contact-form h2 { color: #ff6b9d; margin-bottom: 25px; }
+        .info-item { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid #eee; }
+        .info-item i { width: 45px; height: 45px; background: #fff0f5; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #ff6b9d; }
+        .info-item h4 { margin-bottom: 5px; }
+        .social-links { display: flex; gap: 15px; margin-top: 20px; flex-wrap: wrap; }
+        .social-links a { width: 50px; height: 50px; background: #f0f0f0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 24px; color: #555; transition: 0.3s; }
+        .social-links a:hover { background: #ff6b9d; color: white; transform: translateY(-3px); }
+        .contact-form input, .contact-form textarea { width: 100%; padding: 12px 15px; margin-bottom: 15px; border: 1px solid #eee; border-radius: 12px; font-family: inherit; }
+        .contact-form button { background: #ff6b9d; color: white; border: none; padding: 14px; width: 100%; border-radius: 50px; font-weight: 600; cursor: pointer; transition: 0.3s; }
+        .contact-form button:hover { background: #e55a8a; transform: translateY(-2px); }
+        .map { margin: 40px 0; border-radius: 24px; overflow: hidden; }
+        iframe { width: 100%; height: 350px; border: 0; }
+        @media (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; } }
+        .toast-msg { position: fixed; bottom: 20px; right: 20px; background: #28a745; color: white; padding: 12px 24px; border-radius: 50px; z-index: 1000; animation: fadeIn 0.3s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateX(100px); } to { opacity: 1; transform: translateX(0); } }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="container">
+        <div>🌍 Miễn phí vận chuyển toàn cầu | Đơn hàng từ 2.500.000đ</div>
+        <div>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+        </div>
+    </div>
+</div>
+
+<div class="main-header">
+    <div class="container">
+        <div class="logo">
+            <img src="images/logo.png" onerror="this.src='https://via.placeholder.com/55x55/ff6b9d/white?text=PB'">
+            <div class="logo-text"><h1>PHÚC BEAUTY</h1><span> Chăm sóc da chuyên sâu </span></div>
+        </div>
+    </div>
+</div>
+
+<nav class="main-nav">
+    <div class="container">
+        <ul class="nav-menu">
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="about.html">Về chúng tôi</a></li>
+            <li><a href="blog.html">Blog làm đẹp</a></li>
+            <li><a href="index.html">Đánh giá</a></li>
+            <li><a href="contact.html">Liên hệ</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="contact-hero">
+    <h1>📞 Liên hệ với chúng tôi</h1>
+    <p>Chúng tôi luôn sẵn sàng hỗ trợ bạn 24/7</p>
+</div>
+
+<div class="container">
+    <div class="contact-grid">
+        <div class="contact-info">
+            <h2>📌 Thông tin liên hệ</h2>
+            <div class="info-item"><i class="fas fa-map-marker-alt"></i><div><h4>Địa chỉ</h4><p>123 Đường Hoa Hồng, Quận 1, TP.HCM</p></div></div>
+            <div class="info-item"><i class="fas fa-phone-alt"></i><div><h4>Hotline</h4><p><a href="tel:0812612501" style="color:#ff6b9d;">0812 612 501</a> (24/7)</p></div></div>
+            <div class="info-item"><i class="fab fa-whatsapp"></i><div><h4>WhatsApp / Zalo</h4><p>+84 812 612 501</p></div></div>
+            <div class="info-item"><i class="fas fa-envelope"></i><div><h4>Email</h4><p>hello@phucbeauty.com(phunh.24th@sv.dla.edu.vn)</p></div></div>
+            <div class="info-item"><i class="fas fa-clock"></i><div><h4>Giờ làm việc</h4><p>Thứ 2 - Chủ nhật: 8:00 - 21:00</p></div></div>
+            <h3>Theo dõi chúng tôi</h3>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-messenger"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+
+        <div class="contact-form">
+            <h2>✉️ Gửi tin nhắn cho chúng tôi</h2>
+            <form id="contactForm">
+                <input type="text" id="contactName" placeholder="Họ tên của bạn" required>
+                <input type="email" id="contactEmail" placeholder="Email của bạn" required>
+                <input type="tel" id="contactPhone" placeholder="Số điện thoại">
+                <textarea id="contactMessage" rows="5" placeholder="Nội dung tin nhắn..." required></textarea>
+                <button type="submit">Gửi tin nhắn <i class="fas fa-paper-plane"></i></button>
+            </form>
+            <p style="font-size: 12px; color: #999; margin-top: 15px;">Chúng tôi sẽ phản hồi trong vòng 24 giờ.</p>
+        </div>
+    </div>
+
+    <div class="map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.106315668554!2d106.700739!3d10.776889!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f3b5e5f5b5b%3A0x5b5b5b5b5b5b5b5b!2zVGjDoG5oIHBo4buRIEjhu5MgQ2jDrSBNaW5o!5e0!3m2!1svi!2s!4v1700000000000!5m2!1svi!2s" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <p>© 2025 PHÚC BEAUTY - Hotline: 0812 612 501</p>
+        <p>🌍 Giao hàng toàn cầu - Cam kết chính hãng 100%</p>
+    </div>
+</footer>
+
+<script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('contactName').value;
+        const email = document.getElementById('contactEmail').value;
+        const phone = document.getElementById('contactPhone').value;
+        const message = document.getElementById('contactMessage').value;
+        
+        if(!name || !email || !message) {
+            alert('Vui lòng điền đầy đủ thông tin!');
+            return;
+        }
+        
+        // Lưu vào localStorage
+        let contacts = JSON.parse(localStorage.getItem('contactMessages')) || [];
+        const newMessage = {
+            id: Date.now(),
+            name: name,
+            email: email,
+            phone: phone,
+            message: message,
+            date: new Date().toLocaleString('vi-VN'),
+            status: 'Chưa đọc'
+        };
+        contacts.unshift(newMessage);
+        localStorage.setItem('contactMessages', JSON.stringify(contacts));
+        
+        // Thông báo và reset form
+        const toast = document.createElement('div');
+        toast.className = 'toast-msg';
+        toast.innerHTML = '✓ Gửi thành công! Chúng tôi sẽ phản hồi sớm.';
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+        
+        document.getElementById('contactForm').reset();
+    });
+</script>
+
+</body>
+</html>
